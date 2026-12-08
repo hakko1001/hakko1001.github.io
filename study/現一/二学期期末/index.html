@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>歴史総合 一問一答</title>
+<meta name="claude:search" content="高校の歴史総合（戦間期の東アジア、世界恐慌、ファシズム、反ファシズム、第二次世界大戦）の一問一答クイズ。答えは重要語で、問題の下にスライドの補足情報がヒントとして常に表示される。答えを思い出してから確認し、わかった・まだで自己採点する。間違えた問題だけ復習できる。">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--sub:#6b7488;--key:#1f5fd6;--acc:#e8efff;--ok:#1a9b5b;--ng:#d9453d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1c212c;--fg:#e8ebf2;--sub:#98a1b5;--key:#7fb0ff;--acc:#25304a;--ok:#4cc88a;--ng:#ff7a72}}
+:root[data-theme="dark"]{--bg:#12151c;--card:#1c212c;--fg:#e8ebf2;--sub:#98a1b5;--key:#7fb0ff;--acc:#25304a;--ok:#4cc88a;--ng:#ff7a72}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:4px 0 10px}
+#chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chip,button{font:inherit;font-size:14px;border:0;border-radius:99px;padding:8px 14px;background:var(--acc);color:var(--key);font-weight:700;cursor:pointer}
+.chip.on{background:var(--key);color:var(--bg)}
+#bar{height:6px;background:var(--acc);border-radius:3px;overflow:hidden;margin-bottom:6px}
+#bar i{display:block;height:100%;width:0;background:var(--key);transition:width .3s}
+#info{font-size:13px;color:var(--sub);display:flex;justify-content:space-between;margin-bottom:10px}
+#card{background:var(--card);border-radius:18px;padding:22px 18px;box-shadow:0 2px 10px #0002;min-height:230px;animation:in .35s both}
+#tag{font-size:12px;color:var(--sub);margin-bottom:8px}
+#q{font-size:clamp(18px,4.5vw,22px);line-height:1.6;font-weight:700}
+#a{margin-top:18px;font-size:clamp(22px,6vw,30px);font-weight:800;color:var(--key);animation:pop .4s}
+#act{display:flex;gap:10px;margin-top:14px}
+#act button{flex:1;padding:14px;font-size:16px}
+.ok{background:var(--ok)!important;color:#fff!important}.ng{background:var(--ng)!important;color:#fff!important}
+#h{margin-top:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}#h:empty{display:none}.sp{font-size:15px;line-height:1.6;color:var(--fg)}.sp b{color:var(--sub);font-weight:700;margin-right:4px}
+.big{font-size:44px;font-weight:800;color:var(--key);text-align:center;margin:10px 0}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<h1>📚 歴史総合 一問一答</h1>
+<div id="chips"></div>
+<div id="bar"><i></i></div>
+<div id="info"><span id="pos"></span><span id="sc"></span></div>
+<div id="card"></div>
+<div id="act"></div>
+<script>
+const CH=["東アジア","世界恐慌","ファシズム","反ファシズム","第二次大戦"];
+const Q=`0|清朝の滅亡と共和政の樹立をもたらした革命は？|辛亥革命|孫文は憲法・議会を求めた¦袁世凱は自分を大総統にするなら応じると主張した
+0|辛亥革命の結果、成立した新国家は？|中華民国|共和政に基づく憲法制定と引き換えに¦政権運営は袁世凱に任せることで決着
+0|1915年、日本が袁世凱政権に突きつけた要求は？|二十一か条要求|ドイツの山東省利権の譲渡・満州利権の延長¦受諾すると反日（反袁）運動が拡大した
+0|袁世凱の死後、有力者が各地で後継者争いをした時代は？|軍閥の時代|1916〜¦張作霖（奉天派）など軍事力を持つ有力者
+0|1919年、講和会議への不満から学生らが起こし、民衆・労働者の排日運動へ広がった運動は？|五・四運動|不平等条約改正や二十一か条要求問題が講和会議で解決されなかった¦中国代表団はヴェルサイユ条約の調印を拒否
+0|知識人・学生が西欧文化の紹介と儒教批判を展開した運動は？|新文化運動|雑誌『新青年』¦李大釗はマルクス主義を紹介
+0|雑誌『新青年』で西欧文化を紹介した人物は？|陳独秀|新文化運動の中心人物¦1921年に中国共産党が結成された
+0|新文化運動を背景に、1921年に結成された政党は？|中国共産党|中国での社会主義運動が本格化した
+0|『阿Q正伝』『狂人日記』で儒教を批判した作家は？|魯迅|白話文学の普及による文学革命の担い手の一人
+0|『文学改良芻議』を書いた人物は？|胡適|口語文の普及で文化から社会変革を促した
+0|口語文による文学で、文学革命を進めたものは？|白話文学|魯迅『阿Q正伝』、胡適『文学改良芻議』
+0|1924年、コミンテルンの仲介で国民党と共産党が組んだ提携は？|第一次国共合作|スローガンは「連ソ・容共・扶助工農」¦帝国主義打倒という目標が一致
+0|孫文の死後、蒋介石が国民政府のもとで北京政府打倒を目指した軍事行動(1926〜28)は？|北伐|国民党左派と共産党は国民政府を武漢に移した¦外資への争議が高まり、国内外の資本家は治安回復を望んだ
+0|1925年、上海租界での労働者ストへの弾圧をきっかけに高まった反帝国主義運動は？|五・三〇運動|租界は列強資本家が共同管理した治外法権地区¦外資への争議が高まった
+0|蒋介石が上海の労働者ストと共産党を弾圧した事件は？|上海クーデタ|革命派の分裂と民衆運動の激化が背景¦蒋介石は南京に国民政府を樹立
+0|上海クーデタで生じた、国民党と共産党の決裂は？|国共分裂|北伐は1928年に張作霖を倒して完了¦張作霖は奉天に戻る途上で爆殺された
+0|1931〜33、関東軍が満州（東三省）に進軍して満州国を成立させた事変は？|満州事変|国連はリットン調査団を派遣、満州国を不承認¦日本は1933年に国連を脱退
+0|満州事変のきっかけとなった、関東軍による満鉄爆破事件は？|柳条湖事件|関東軍が満州（東三省）に進軍
+0|満州国の元首に擁立された人物は？|溥儀|辛亥革命時の宣統帝
+0|満州国を不承認とした国際連盟の調査団は？|リットン調査団|これを受けて日本は国連を脱退し、国際協調体制から離脱
+0|1931年、毛沢東を首席に瑞金で樹立された政府は？|中華ソヴィエト臨時政府|国共分裂後、共産党は国民党と戦いながら革命活動を継続
+0|国民党の攻勢で、共産党が拠点を瑞金から延安に移した行軍は？|長征|長征中に国民党へ八・一宣言を発した
+0|長征中に共産党が「内戦を停止し抗日民族統一戦線を作ろう」と呼びかけた宣言は？|八・一宣言|抗日のために内戦を停止
+0|1936年、張学良が蒋介石を西安で軟禁した事件は？|西安事件|蒋介石は共産党の抗日連携の申し出を拒否していた
+0|西安事件で蒋介石を軟禁した人物は？|張学良|共産党からの抗日連携の申し出を拒否する蒋介石に対して行動した
+0|西安事件後、国民党との交渉にあたった共産党側の人物は？|周恩来|交渉の末、国民党は内戦停止に合意
+0|日中戦争が始まると成立した、抗日民族統一戦線は？|第二次国共合作|西安事件の翌年、国民党と共産党が再び提携
+0|1910年の併合後、朝鮮で軍人の統制により市民の権利を制限した政治は？|武断政治|朝鮮総督府が展開
+0|1919年、朝鮮で「独立万歳」を叫び民族自決を訴えた運動は？|三・一独立運動|
+0|三・一独立運動後、教育などを通じた同化政策を進めた統治は？|文化政治|総督府が統治方針を転換して反日感情を抑え込もうとした
+1|1929年10月24日、アメリカで株価が大暴落した日の呼び名は？|暗黒の木曜日|企業は生産減少→失業者増加→消費減少¦貧富の差で大量生産に購買力が追いつかなかった¦世界経済はアメリカの資金に依存
+1|恐慌初期（1929〜32年）、共和党のアメリカ大統領は？|フーヴァー|関税率の引き上げと戦債・賠償の支払い猶予を行った
+1|自国の影響圏の国々にだけ低関税などの優遇をする排他的な経済は？|ブロック経済|米が関税を引き上げると各国も引き上げて広まった
+1|戦債と賠償の1年間の支払い猶予の提案は？|フーヴァー＝モラトリアム|
+1|1933〜45年の民主党の米大統領で、ニューディールを進めたのは？|フランクリン＝ローズヴェルト|自由放任から国家の経済介入への転換
+1|団結権・団体交渉権・最低賃金/労働時間を保障した1935年の法律は？|ワグナー法|全国産業復興法が違憲となったのを受けて成立¦労働者の地位向上
+1|農作物価格引上げのため生産調整と補助金を行った1933年の法律は？|農業調整法|農民の購買力強化を目指した（AAA）
+1|公共事業で失業対策と電力価格の引き下げを目指した1933年の公社は？|テネシー川流域開発公社|略称TVA¦地域開発を通じて
+1|ローズヴェルトがラテンアメリカ諸国に行った友好的な外交は？|善隣外交|棍棒外交からの転換¦34年、キューバ独立承認（プラット条項撤廃）
+1|英マクドナルド挙国一致内閣が、国際収支悪化と金の流出で停止した制度は？|金本位制|1931〜35年の内閣
+1|1932年、英連邦内で特恵関税を定めた会議は？|オタワ会議|連邦外には高関税¦各国もフラン＝ブロックやドル＝ブロックを形成
+1|恐慌時にソ連で実施中だった、1928〜32年の計画は？|五か年計画|第一次は1928〜32年¦資本主義諸国と距離を置き、恐慌の影響が小さかった¦工業生産は拡大
+1|ソ連の集団農場で、生産手段の共有化を目指した農場は？|コルホーズ|生産高減少¦家畜の減少¦飢饉による大量の餓死者
+2|国家や社会全体の利益を優先し、個人の利益を否定する考え方は？|全体主義|反自由主義（議会や人権を否定）¦反マルクス主義（共産主義を弾圧）
+2|1932年の選挙で第一党になったドイツの政党は？|ナチ党|国家社会主義ドイツ労働者党¦ミュンヘン一揆失敗後は議会を通じて拡大
+2|1933年、議会から政府へ立法権を移した法律は？|全権委任法|国会議事堂放火事件を口実に共産党を排除¦議会から政府へ立法権を移す法
+2|1938年、ドイツが大ドイツ主義のもとで併合した国は？|オーストリア併合|1938年3月¦続いてズデーテン地方の割譲を要求
+2|1938年、ドイツが割譲を要求したチェコスロヴァキアの地方は？|ズデーテン地方|各国は戦争回避の宥和政策で容認
+2|戦争回避のために英仏がとった、ドイツへの譲歩政策は？|宥和政策|各国の譲歩がヒトラーのさらなる要求を引き出してしまった
+2|ズデーテン地方の割譲を容認した1938年の会談は？|ミュンヘン会談|英チェンバレン・仏ダラディエ・独ヒトラー・伊ムッソリーニ
+2|ミュンヘン会談に出席した英国首相は？|ネヴィル＝チェンバレン|仏はダラディエ、独はヒトラー、伊はムッソリーニ
+3|コミンテルンが呼びかけた、反ファシズムの結集は？|人民戦線|共産主義勢力が社会民主主義勢力と和解して実現¦非暴力革命・議会制民主主義
+3|社会党・急進社会党・共産党が連立した、フランスの人民戦線内閣は？|ブルム内閣|
+3|右派政権「暗黒の2年」の後、人民戦線として成立したスペインの政権は？|アサーニャ政権|民衆暴動を経て成立¦右派勢力と対立
+3|軍部の対立を背景に、スペインで右派を率いてクーデタを起こした人物は？|フランコ|政権は1936〜1975¦軍部の対立が背景
+3|フランコのクーデタに始まった、人民戦線と右派の戦いは？|スペイン内戦|各国は不干渉を決定¦ソ連は人民戦線、独伊は右派を支援¦オーウェル、ヘミングウェイらが国際義勇軍に参加
+4|ドイツがポーランドに割譲を求めた、自由市化されていた都市は？|ダンツィヒ|ポーランド回廊の自由化も要求¦英仏の独立保障を頼みに、ポーランドは拒否
+4|1939年に結ばれ、東部の安全を確保したドイツのポーランド侵攻を可能にした条約は？|独ソ不可侵条約|相互不可侵、第三国との交戦時に中立¦秘密条項で東欧の独ソ分割¦ソ連のバルト三国併合を承認
+4|開戦後、西部戦線で戦闘がほぼなかった状態は？|奇妙な戦争|
+4|ソ連がバルト三国進駐と並行して行い、国際連盟除名を招いた戦争は？|ソ連＝フィンランド戦争|バルト三国は40年に併合
+4|チェンバレンに代わって首相となり、総力戦体制を築いた英国の政治家は？|チャーチル|徴兵制の施行など
+4|パリ陥落後、南部に発足した親独のフランス政府は？|ヴィシー政府|ペタンが首班¦北部は占領地区
+4|ロンドンで自由フランス政府を作り、レジスタンスを率いた人物は？|ド＝ゴール|
+4|1940年に成立した軍事同盟は？|日独伊三国軍事同盟|イタリアはドイツ側の優勢を見て参戦
+4|1941年6月に始まった戦争は？|独ソ戦|独ソのバルカン進出などで関係が悪化¦同年4月には日ソ中立条約
+4|ドイツ・イタリア・日本などファシズム陣営の呼び名は？|枢軸国|1941.12、日本の対英米攻撃でアメリカが参戦¦対する連合国は反ファシズム`.split("\n").map((l,i)=>{const[c,q,a,h]=l.split("|");return{i,c:+c,q,a,h:h?h.split("¦"):[]}});
+const $=id=>document.getElementById(id);
+let sel="all",pool=[],p=0,right=0,wrong=[],shown=false,saved=[];
+try{saved=JSON.parse(localStorage.getItem("rq2-wrong")||"[]")}catch(e){}
+function chips(){const items=[["all","全部（"+Q.length+"）"],...CH.map((n,i)=>[String(i),n]),["w","苦手（"+saved.length+"）"]];
+ $("chips").innerHTML="";items.forEach(([k,n])=>{const b=document.createElement("button");b.className="chip"+(sel===k?" on":"");b.textContent=n;b.onclick=()=>{sel=k;start()};$("chips").appendChild(b)})}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(list){chips();pool=shuffle(list||(sel==="all"?Q.slice():sel==="w"?Q.filter(x=>saved.includes(x.i)):Q.filter(x=>x.c===+sel)));p=0;right=0;wrong=[];show()}
+function save(){try{localStorage.setItem("rq2-wrong",JSON.stringify(saved))}catch(e){}chips()}
+function show(){shown=false;$("bar").firstChild.style.width=(p/Math.max(pool.length,1)*100)+"%";
+ const c=$("card");c.style.animation="none";void c.offsetWidth;c.style.animation="";
+ if(!pool.length){c.innerHTML="<div id='q'>この範囲に問題がありません。</div>";$("act").innerHTML="";$("pos").textContent="";$("sc").textContent="";return}
+ if(p>=pool.length){const pct=Math.round(right/pool.length*100);
+  c.innerHTML="<div id='tag'>結果</div><div class='big'>"+right+" / "+pool.length+"</div><div id='q' style='text-align:center'>正答率 "+pct+"%　"+(pct>=90?"完璧！🎉":pct>=70?"いい調子！":"もう一周しよう！")+"</div>";
+  $("act").innerHTML="";if(wrong.length){const b=document.createElement("button");b.className="ng";b.textContent="間違えた"+wrong.length+"問だけ復習";b.onclick=()=>start(wrong.slice());$("act").appendChild(b)}
+  const r=document.createElement("button");r.textContent="もう一度";r.onclick=()=>start();$("act").appendChild(r);$("pos").textContent="終了";return}
+ const x=pool[p];$("pos").textContent=(p+1)+" / "+pool.length;$("sc").textContent="✓ "+right+"　✗ "+wrong.length;
+ c.innerHTML="<div id='tag'>"+CH[x.c]+"</div><div id='q'>"+x.q+"</div><div id='h'></div><div id='a'></div>";
+ $("act").innerHTML="";const b=document.createElement("button");b.textContent="答えを見る";b.style.background="var(--key)";b.style.color="var(--bg)";b.onclick=reveal;$("act").appendChild(b);x.h.forEach((t,k)=>{const e=document.createElement("span");e.className="sp";e.innerHTML="<b>ヒント:</b>";e.append(t);$("h").appendChild(e)})}
+function reveal(){if(shown)return;shown=true;const x=pool[p];$("a").textContent=x.a;$("act").innerHTML="";
+ const n=document.createElement("button");n.className="ng";n.textContent="✗ まだ";n.onclick=()=>judge(false);
+ const o=document.createElement("button");o.className="ok";o.textContent="○ わかった";o.onclick=()=>judge(true);$("act").append(n,o)}
+function judge(ok){const x=pool[p];if(ok){right++;saved=saved.filter(i=>i!==x.i)}else{wrong.push(x);if(!saved.includes(x.i))saved.push(x.i)}save();p++;show()}
+document.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(p<pool.length&&!shown)reveal()}else if(shown&&p<pool.length){if(e.key==="ArrowRight")judge(true);if(e.key==="ArrowLeft")judge(false)}});
+start();
+</script>
+</body>
+</html>
