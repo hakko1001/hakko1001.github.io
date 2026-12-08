@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>歴史総合 一問一答</title>
-<p>kwskとは:</p>
-<p>ヒントではなく答えの詳細な情報や関連した事柄である</p>
 <meta name="claude:search" content="高校の歴史総合（戦間期の東アジア、世界恐慌、ファシズム、反ファシズム、第二次世界大戦）の一問一答クイズ。答えは重要語で、問題の下にスライドの補足情報がヒントとして常に表示される。答えを思い出してから確認し、わかった・まだで自己採点する。間違えた問題だけ復習できる。">
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--fg:#1d2433;--sub:#6b7488;--key:#1f5fd6;--acc:#e8efff;--ok:#1a9b5b;--ng:#d9453d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -134,6 +132,8 @@ function judge(ok){const x=pool[p];if(ok){right++;saved=saved.filter(i=>i!==x.i)
 document.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(p<pool.length&&!shown)reveal()}else if(shown&&p<pool.length){if(e.key==="ArrowRight")judge(true);if(e.key==="ArrowLeft")judge(false)}});
 start();
 </script>
+<p>kwskとは:</p>
+<p>ヒントではなく答えの詳細な情報や関連した事柄である</p>
 <p>claud AIさんが作ってくれたぞ</p>
 </body>
 </html>
